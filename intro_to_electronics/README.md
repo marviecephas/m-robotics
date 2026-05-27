@@ -1,4 +1,4 @@
-# Phase 1: Intro to Electronics & Circuit Fundamentals
+# Intro to Electronics & Circuit Fundamentals
 
 This documentation covers the core physical principles of electronics, focusing on voltage manipulation, current flow, and the mathematical laws required to safely bridge different hardware components.
 
