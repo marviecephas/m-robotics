@@ -1,0 +1,41 @@
+parallel-io documentation:
+
+There are 4 types of ports.
+1. parallel - information is carried across pins simultaneously.
+2. serial - information is carried one at a time.
+3. analog - information carried on it is continous.
+4. time - information carried on it id in time domain.
+A port has a series of pins that carry information, each pin carries information in or out of the system. 
+The direction of a pin is detrmined by the direction register. In a port each pin is one bit.
+A port has a direction register and a data register. In the directon register the pins with bit 0 are inputs while the bits 1 are output.
+When reading a pins data orvoltage level it is mapped to 0 if high or 1 if low. Same is done when outputting to a pin. 
+To get or set a pins value, bitwise operation is done. Remember that data registers are just numbers with each bit representing a bin. 
+Therefore the following biwise operators are most likely used.
+1. & and operator - returns 1 when both bits compared that are 1.
+2. | or operatorn - returns 1 when either bits compared is 1.
+3. ~ not operator - returns the opposite bit.
+4.   xor operator - returns 1 if both bits are different.
+5. << left shift operator - moves left the number of times specified and adds zeros.
+6. >> right shift operator - moves right a number of specified times and adds zeros.
+
+In writing or reading data registers the values are constantly changing therefore volatille is used to  declare a register.
+This way the compiler wont try to optimize it. Now the pointer of this regisster isnt in RAM but on the chip, therefore this is specified with keword.....
+On the hardware, data are stored in latch(flip-flop circuits)  that stores exactly pne bit, thus each pin has a corresponding latch.
+
+memory data register in cpu -> chip register -> latch -> pin
+
+PROBLEM
+Read a switch state and turn on/off a led.
+In implementing this the hardware visualized connection was 5v -> 10kohms resistor -> (switch -> ground)||(pin2)... then pin8 -> led -> ground.
+To avoid floating pins which occur when a pin is not connected to anything and reads noise, a 10kohms pullup  resistor is connected to switch in parallel with pin2 to ground.
+When the switch is open, current flows from to pin 2 to ground. By volatage division pin2 is at 5v due to its extremely high impedence. 
+When the wwitch is closed, pin2 is at 0v as the equivalent resistance in their parallel circuit is 0 and also voltage divition. Vpin = 5v(Req /(Req + 10kohms).
+Req = (Rpin2*Rswitch_circuit/Rpin2+Rswitch_circuit). Rswitch_circuit = 0. Req = 0. Vpin2 = 0v.
+
+For the software, the code was implemented in c++ and the process simulated. After creating the data and diretion registers with volatile, the input of pin 2 was set from a command line argument.
+The command line argument was the state of the switch, 0 for closed and 1 for open.
+Finally the output pin8 was set after reading pin2. In this case the pins were set to same values rather that if high or low as they both gave same result.
+pin2 = 0b01000000, pin8 = 0b00000001. Pins are bits and they read from right to left starting with index 0.
+pin2 = (switch << 6)
+pin8 = pin2 >> 6
+PORTA |= pin8       
